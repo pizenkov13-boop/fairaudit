@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fairaudit"
 version = "0.2.0"
-description = "Audit a loan model: how much does it cost to make decisions equal for a group?"
+description = "The Price of Fairness: audit a loan model and measure what fair lending costs"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

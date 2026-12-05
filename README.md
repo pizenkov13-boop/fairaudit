@@ -1,4 +1,6 @@
-# fairaudit: what does fair lending cost a lender?
+# The Price of Fairness: Auditing a Loan Model
+
+Python package and command: fairaudit
 
 A small open-source tool that audits a loan model. You give it a table of past loans with the model's risk
 score, and it tells you **how much money it costs the lender to treat one group (for example, borrowers under 25)

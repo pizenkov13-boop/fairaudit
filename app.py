@@ -30,8 +30,8 @@ def run_ui(*a):
     return txt, table, sweep, path
 
 
-with gr.Blocks(title="fairaudit: what does fairness cost a lender?") as demo:
-    gr.Markdown("# fairaudit\nUpload a table with a **group** column, a **default** column (1 = defaulted) and a "
+with gr.Blocks(title="The Price of Fairness") as demo:
+    gr.Markdown("# The Price of Fairness\nUpload a table with a **group** column, a **default** column (1 = defaulted) and a "
                 "**risk** column (model probability 0 to 1). You get the cost of equal approval, with intervals, "
                 "and a report you can download.\n\n*Prototype. The cost ratio is an assumption. Not legal advice.*")
     with gr.Row():
