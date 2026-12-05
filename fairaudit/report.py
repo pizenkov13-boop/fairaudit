@@ -40,7 +40,7 @@ def _risk_chart(res):
     return _png(fig)
 
 
-def build_html(res, title="Loan model fairness audit", ratio_note=True):
+def build_html(res, title="The Price of Fairness: loan model audit", ratio_note=True):
     e = html.escape
     tbl = res.table.to_html(index=False, border=0)
     warn = "".join(f"<li>{e(w)}</li>" for w in res.warnings) or "<li>No size warnings.</li>"
