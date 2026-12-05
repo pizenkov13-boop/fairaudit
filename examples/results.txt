@@ -1,0 +1,630 @@
+ENVIRONMENT 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+numpy 1.26.4 pandas 3.0.3 sklearn 1.9.0 matplotlib 3.11.0
+Offline execution; original package imported via sys.path. Package logic unchanged.
+Initial Python 3.11 offline editable install failed:
+ERROR: Could not find a version that satisfies the requirement pandas (from fairaudit) (from versions: none)
+ERROR: No matching distribution found for pandas
+Initial Python 3.11 pytest failed during collection: ModuleNotFoundError: No module named 'pandas'
+PYTEST using Python 3.12:
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\The Price of Fairness Auditing a Loan Model\work\fairaudit
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 6 items
+
+tests\test_core.py ......                                                [100%]
+
+============================== 6 passed in 2.34s ==============================
+
+
+pytest exit code: 0 PASS
+german.data SHA256: b21f3d81db8071257d5ff1deaeba1fd4303b62712e6fcc9715c7a86202cb5871
+Input shape: (1000, 21) target counts: {0: 700, 1: 300}
+Categorical columns: ['A1', 'A3', 'A4', 'A6', 'A7', 'A9', 'A10', 'A12', 'A14', 'A15', 'A17', 'A19', 'A20']
+Numeric columns: ['A2', 'A5', 'A8', 'A11', 'A16', 'A18']
+Split: test_size=0.2, stratify=y; group young iff age < 25; A13 excluded from features.
+Pipeline: categorical OneHotEncoder(handle_unknown="ignore"), numeric StandardScaler(), LogisticRegression(max_iter=1000); all other defaults unchanged.
+Audit: ratio=5, n_boot=1000; package defaults seed=0, ratios=(1,2,3,5,10,20).
+Extra cost units: cost per 100 loans across the entire test set; gap units: probability (real default minus mean model risk).
+
+PRIMARY SPLIT random_state=42
+VERDICT: The measured change is -0.50 per 100 loans, but the 95% interval (-4.50 to +10.01) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    39              0.487               0.380                        0.256
+all others   161              0.255               0.297                        0.429
+WARNINGS: ['The group has only 39 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1    2.5                -0.5                5.5
+     2      4                -0.5                 10
+     3    1.5                  -2               10.5
+     5   -0.5                -4.5 10.012499999999989
+    10   -1.5                  -3                 13
+    20      8 -3.5000000000000004                 30
+base_cost_per_100: 54.50000000000001 equal_cost_per_100: 54.0
+delta: -0.5 delta_ci: (-4.5, 10.012499999999989) gap: 0.1068172906980539 gap_ci: (-0.027504756104848135, 0.24563827553162876)
+build_html: PASS; saved german_audit.html
+
+SPLIT 0 extra_cost: 5.0 young_gap: 0.09778803708251887
+VERDICT: The measured change is +5.00 per 100 loans, but the 95% interval (-3.50 to +17.50) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    39              0.436               0.338                        0.282
+all others   161              0.267               0.279                        0.484
+WARNINGS: ['The group has only 39 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio              delta                  lo                 hi
+     1                  0                  -2                2.5
+     2                2.5                  -2                6.5
+     3                5.5                   0 13.012499999999989
+     5                  5 -3.5000000000000004               17.5
+    10 3.5000000000000004                  -4 14.000000000000002
+    20                  9                -2.5                 30
+base_cost_per_100: 55.50000000000001 equal_cost_per_100: 60.5
+delta: 5.0 delta_ci: (-3.5000000000000004, 17.5) gap: 0.09778803708251887 gap_ci: (-0.04341059288829576, 0.2406974853268847)
+
+SPLIT 1 extra_cost: 0.0 young_gap: 0.08081751794563513
+VERDICT: The measured change is +0.00 per 100 loans, but the 95% interval (+0.00 to +12.50) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    29              0.448               0.367                        0.379
+all others   171              0.275               0.323                        0.392
+WARNINGS: ['The group has only 29 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1   -0.5                -2.5                1.5
+     2      2                  -3                  6
+     3      3                  -3               10.5
+     5      0                   0               12.5
+    10   -1.5 -3.5000000000000004 8.5124999999999886
+    20     -2 -3.5000000000000004               -0.5
+base_cost_per_100: 49.0 equal_cost_per_100: 49.0
+delta: 0.0 delta_ci: (0.0, 12.5) gap: 0.08081751794563513 gap_ci: (-0.08481153570787694, 0.23972703887891736)
+
+SPLIT 2 extra_cost: 6.5 young_gap: -0.031746367864701086
+VERDICT: The measured change is +6.50 per 100 loans, but the 95% interval (-1.50 to +14.51) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    28              0.357               0.389                        0.214
+all others   172              0.291               0.293                        0.395
+WARNINGS: ['The group has only 28 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1   -0.5                -2.5                  1
+     2     -2                -4.5                0.5
+     3    1.5 -3.5000000000000004                  6
+     5    6.5                -1.5 14.512499999999987
+    10   -2.5 -3.5000000000000004 17.512499999999989
+    20    8.5                -2.5                 30
+base_cost_per_100: 51.0 equal_cost_per_100: 57.49999999999999
+delta: 6.5 delta_ci: (-1.5, 14.512499999999987) gap: -0.031746367864701086 gap_ci: (-0.20413880379642427, 0.15252433279893948)
+
+SPLIT 3 extra_cost: 12.5 young_gap: 0.11190319140013666
+VERDICT: Making approval equal costs the lender about +12.50 per 100 loans (95% interval +0.50 to +20.00). The interval stays above zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    27              0.481               0.370                        0.259
+all others   173              0.272               0.283                        0.434
+WARNINGS: ['The group has only 27 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta   lo   hi
+     1   -0.5   -2    2
+     2    1.5   -2  4.5
+     3    0.5 -4.5  4.5
+     5   12.5  0.5   20
+    10     -3 -4.5 23.5
+    20   -1.5 -2.5    9
+base_cost_per_100: 50.0 equal_cost_per_100: 62.5
+delta: 12.5 delta_ci: (0.5, 20.0) gap: 0.11190319140013666 gap_ci: (-0.07527479174120942, 0.2977044894844071)
+
+SPLIT 4 extra_cost: 15.0 young_gap: 0.10022496371912093
+VERDICT: Making approval equal costs the lender about +15.00 per 100 loans (95% interval +0.99 to +24.50). The interval stays above zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    36              0.472               0.372                        0.250
+all others   164              0.262               0.288                        0.421
+WARNINGS: ['The group has only 36 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1    0.5                -1.5                2.5
+     2   -1.5                  -5                  4
+     3    0.5 -3.0124999999999993                8.5
+     5     15 0.98750000000000071               24.5
+    10      3                  -3 28.499999999999996
+    20      9                 -10                 30
+base_cost_per_100: 49.0 equal_cost_per_100: 64.0
+delta: 15.0 delta_ci: (0.9875000000000007, 24.5) gap: 0.10022496371912093 gap_ci: (-0.0729795169206231, 0.26904983397746124)
+
+SPLIT 5 extra_cost: -1.5 young_gap: 0.1297556106484331
+VERDICT: The measured change is -1.50 per 100 loans, but the 95% interval (-4.01 to +14.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    36              0.472               0.342                        0.306
+all others   164              0.262               0.290                        0.390
+WARNINGS: ['The group has only 36 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1     -2 -3.5000000000000004                  1
+     2    1.5                  -4                  5
+     3      6                -1.5                 15
+     5   -1.5 -4.0124999999999993 14.000000000000002
+    10     -1                  -3                  9
+    20   -1.5                  -3                0.5
+base_cost_per_100: 59.5 equal_cost_per_100: 57.99999999999999
+delta: -1.5 delta_ci: (-4.012499999999999, 14.000000000000002) gap: 0.1297556106484331 gap_ci: (-0.02209677858906357, 0.2803346493883058)
+
+SPLIT 6 extra_cost: 3.5000000000000004 young_gap: 0.05475981984393369
+VERDICT: The measured change is +3.50 per 100 loans, but the 95% interval (-2.50 to +12.50) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    27              0.407               0.353                        0.296
+all others   173              0.283               0.253                        0.486
+WARNINGS: ['The group has only 27 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio              delta                  lo                 hi
+     1                  1                -0.5                  4
+     2                  0                  -3                5.5
+     3                  1                -2.5                  8
+     5 3.5000000000000004                -2.5               12.5
+    10                 -1                 -10               13.5
+    20               -2.5 -3.5000000000000004 18.512499999999989
+base_cost_per_100: 54.0 equal_cost_per_100: 57.49999999999999
+delta: 3.5000000000000004 delta_ci: (-2.5, 12.5) gap: 0.05475981984393369 gap_ci: (-0.10901379192173206, 0.21124743558030834)
+
+SPLIT 7 extra_cost: -0.5 young_gap: 0.06104651106542436
+VERDICT: The measured change is -0.50 per 100 loans, but the 95% interval (-5.00 to +7.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    29              0.414               0.353                        0.379
+all others   171              0.281               0.290                        0.409
+WARNINGS: ['The group has only 29 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta   lo                 hi
+     1    2.5 -0.5                4.5
+     2    1.5 -2.5 7.0000000000000009
+     3     -1   -4                5.5
+     5   -0.5   -5 7.0000000000000009
+    10      0   -2                8.5
+    20   -0.5 -2.5                1.5
+base_cost_per_100: 56.49999999999999 equal_cost_per_100: 56.00000000000001
+delta: -0.5 delta_ci: (-5.0, 7.000000000000001) gap: 0.06104651106542436 gap_ci: (-0.09430981853456104, 0.21478116339549747)
+
+SPLIT 8 extra_cost: 7.5 young_gap: 0.1334626163455208
+VERDICT: The measured change is +7.50 per 100 loans, but the 95% interval (-0.50 to +19.01) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    33              0.485               0.351                        0.212
+all others   167              0.263               0.264                        0.473
+WARNINGS: ['The group has only 33 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio              delta                  lo                 hi
+     1                0.5                  -1 3.5124999999999891
+     2               -0.5                -2.5                  4
+     3                 -1                -4.5                  4
+     5                7.5                -0.5 19.012499999999989
+    10 14.000000000000002                -1.5               29.5
+    20               -2.5 -3.5000000000000004                 38
+base_cost_per_100: 75.0 equal_cost_per_100: 82.5
+delta: 7.5 delta_ci: (-0.5, 19.01249999999999) gap: 0.1334626163455208 gap_ci: (-0.02772301899506444, 0.3061661182954413)
+
+SPLIT 9 extra_cost: 4.0 young_gap: -0.02479705630885415
+VERDICT: The measured change is +4.00 per 100 loans, but the 95% interval (-1.50 to +16.50) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    27              0.481               0.506                        0.222
+all others   173              0.272               0.293                        0.387
+WARNINGS: ['The group has only 27 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta   lo                 hi
+     1      2 -1.5                5.5
+     2    4.5    0                9.5
+     3      6 -0.5                 13
+     5      4 -1.5               16.5
+    10      4 -2.5 18.012499999999989
+    20   -0.5 -1.5               19.5
+base_cost_per_100: 54.50000000000001 equal_cost_per_100: 58.5
+delta: 4.0 delta_ci: (-1.5, 16.5) gap: -0.02479705630885415 gap_ci: (-0.18313387568289077, 0.12773345590426696)
+
+SPLIT 10 extra_cost: 6.0 young_gap: 0.028340485190358256
+VERDICT: The measured change is +6.00 per 100 loans, but the 95% interval (-1.50 to +19.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    28              0.429               0.400                        0.214
+all others   172              0.279               0.294                        0.436
+WARNINGS: ['The group has only 28 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1      0                -2.5                1.5
+     2    2.5                -1.5                  6
+     3    2.5                  -3                8.5
+     5      6                -1.5                 19
+    10     -2 -3.5000000000000004 14.000000000000002
+    20   -1.5                  -3                8.5
+base_cost_per_100: 53.5 equal_cost_per_100: 59.5
+delta: 6.0 delta_ci: (-1.5, 19.0) gap: 0.028340485190358256 gap_ci: (-0.16154453684602163, 0.20765077832376422)
+
+SPLIT 11 extra_cost: 6.5 young_gap: 0.0806464624672909
+VERDICT: The measured change is +6.50 per 100 loans, but the 95% interval (+0.00 to +17.01) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    32              0.438               0.357                        0.219
+all others   168              0.274               0.304                        0.375
+WARNINGS: ['The group has only 32 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta   lo                 hi
+     1    1.5 -1.5                  3
+     2    1.5   -2 5.0124999999999886
+     3      2   -2 8.5124999999999886
+     5    6.5    0 17.012499999999989
+    10      4   -2                 20
+    20      8   -3                 30
+base_cost_per_100: 50.0 equal_cost_per_100: 56.49999999999999
+delta: 6.5 delta_ci: (0.0, 17.01249999999999) gap: 0.0806464624672909 gap_ci: (-0.08831867137440616, 0.2516159995911818)
+
+SPLIT 12 extra_cost: -0.5 young_gap: -0.07530266584695172
+VERDICT: The measured change is -0.50 per 100 loans, but the 95% interval (-2.00 to +7.51) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    29              0.310               0.386                        0.345
+all others   171              0.298               0.313                        0.386
+WARNINGS: ['The group has only 29 rows. Intervals are wide: read the result as a hint, not a proof.', 'Fewer than 10 defaults in the group. The estimate is very noisy.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1   -1.5 -3.5000000000000004 1.5124999999999886
+     2      0                  -3                  3
+     3    1.5                  -3                  5
+     5   -0.5                  -2 7.5124999999999886
+    10     -1                  -3                2.5
+    20   -1.5                  -3                  0
+base_cost_per_100: 44.0 equal_cost_per_100: 43.5
+delta: -0.5 delta_ci: (-2.0, 7.512499999999989) gap: -0.07530266584695172 gap_ci: (-0.22533694104869192, 0.07141634276518485)
+
+SPLIT 13 extra_cost: 9.5 young_gap: 0.13841124413873873
+VERDICT: The measured change is +9.50 per 100 loans, but the 95% interval (+0.00 to +19.50) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    29              0.483               0.344                        0.276
+all others   171              0.269               0.305                        0.450
+WARNINGS: ['The group has only 29 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta                  lo                  hi
+     1      0                  -2                   1
+     2      0                -2.5                 4.5
+     3    1.5                  -3  7.5124999999999886
+     5    9.5                   0                19.5
+    10   -2.5 -3.5000000000000004  19.012499999999989
+    20   -1.5                  -3 0.17499999999984087
+base_cost_per_100: 51.5 equal_cost_per_100: 61.0
+delta: 9.5 delta_ci: (0.0, 19.5) gap: 0.13841124413873873 gap_ci: (-0.04130270842414763, 0.3247126649708289)
+
+SPLIT 14 extra_cost: 3.5000000000000004 young_gap: 0.02771088579535308
+VERDICT: The measured change is +3.50 per 100 loans, but the 95% interval (-2.50 to +12.51) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    26              0.385               0.357                        0.231
+all others   174              0.287               0.294                        0.425
+WARNINGS: ['The group has only 26 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio              delta                  lo                 hi
+     1                 -1                -2.5                  1
+     2                  0 -3.0124999999999993                  2
+     3                0.5 -2.0124999999999993                7.5
+     5 3.5000000000000004                -2.5 12.512499999999989
+    10               -1.5                  -3 10.074999999999932
+    20                  0                -1.5                  2
+base_cost_per_100: 51.0 equal_cost_per_100: 54.50000000000001
+delta: 3.5000000000000004 delta_ci: (-2.5, 12.512499999999989) gap: 0.02771088579535308 gap_ci: (-0.14129931854938796, 0.19723672183997212)
+
+SPLIT 15 extra_cost: 3.0 young_gap: 0.05579228435378686
+VERDICT: The measured change is +3.00 per 100 loans, but the 95% interval (-2.50 to +14.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    28              0.429               0.373                        0.286
+all others   172              0.279               0.268                        0.494
+WARNINGS: ['The group has only 28 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio              delta   lo                 hi
+     1                  0   -2                2.5
+     2                  2   -1 7.0000000000000009
+     3 3.5000000000000004   -1 10.012499999999989
+     5                  3 -2.5 14.000000000000002
+    10                 -3 -4.5                 13
+    20                 -1   -3                7.5
+base_cost_per_100: 68.5 equal_cost_per_100: 71.5
+delta: 3.0 delta_ci: (-2.5, 14.000000000000002) gap: 0.05579228435378686 gap_ci: (-0.08879448438100482, 0.19365403422636157)
+
+SPLIT 16 extra_cost: 1.5 young_gap: 0.012167773585379016
+VERDICT: The measured change is +1.50 per 100 loans, but the 95% interval (-2.00 to +9.51) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    26              0.423               0.411                        0.269
+all others   174              0.282               0.284                        0.391
+WARNINGS: ['The group has only 26 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio              delta                  lo                 hi
+     1               -0.5                -2.5 2.5124999999999886
+     2                1.5                -2.5 5.0124999999999886
+     3 3.5000000000000004                  -1                  9
+     5                1.5                  -2 9.5124999999999886
+    10                 -2 -3.5000000000000004                 13
+    20                  9                -2.5                 30
+base_cost_per_100: 53.5 equal_cost_per_100: 55.00000000000001
+delta: 1.5 delta_ci: (-2.0, 9.512499999999989) gap: 0.012167773585379016 gap_ci: (-0.16913292165680366, 0.19704301579120848)
+
+SPLIT 17 extra_cost: -0.5 young_gap: 0.012322560147250972
+VERDICT: The measured change is -0.50 per 100 loans, but the 95% interval (-1.51 to +8.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    30              0.367               0.354                        0.367
+all others   170              0.288               0.277                        0.412
+WARNINGS: ['The group has only 30 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1      0                  -2                  2
+     2    1.5                -1.5                5.5
+     3    0.5                  -2 6.5124999999999886
+     5   -0.5 -1.5124999999999993                  8
+    10     -2                -4.5 7.0000000000000009
+    20   18.5                -2.5                 40
+base_cost_per_100: 41.5 equal_cost_per_100: 41.0
+delta: -0.5 delta_ci: (-1.5124999999999993, 8.0) gap: 0.012322560147250972 gap_ci: (-0.15440197452287197, 0.19365517410770478)
+
+SPLIT 18 extra_cost: 9.5 young_gap: 0.13506764197312732
+VERDICT: The measured change is +9.50 per 100 loans, but the 95% interval (-1.00 to +20.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    33              0.485               0.350                        0.303
+all others   167              0.263               0.283                        0.455
+WARNINGS: ['The group has only 33 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio               delta                  lo                 hi
+     1                   0                -2.5                  1
+     2                   2                  -1 7.0000000000000009
+     3                   3                -1.5                 12
+     5                 9.5                  -1                 20
+    10 -3.5000000000000004                  -5                 18
+    20                  -2 -3.5000000000000004                  0
+base_cost_per_100: 60.0 equal_cost_per_100: 69.5
+delta: 9.5 delta_ci: (-1.0, 20.0) gap: 0.13506764197312732 gap_ci: (-0.004158823636619422, 0.27962467360413634)
+
+SPLIT 19 extra_cost: -2.0 young_gap: 0.12191702045011493
+VERDICT: The measured change is -2.00 per 100 loans, but the 95% interval (-6.50 to +2.50) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    28              0.393               0.271                        0.500
+all others   172              0.285               0.277                        0.436
+WARNINGS: ['The group has only 28 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1      0                  -1                2.5
+     2     -2                  -5                  2
+     3   -0.5                -4.5 3.5000000000000004
+     5     -2                -6.5                2.5
+    10      0                  -5                 10
+    20    -10 -29.012499999999996                9.5
+base_cost_per_100: 61.5 equal_cost_per_100: 59.5
+delta: -2.0 delta_ci: (-6.5, 2.5) gap: 0.12191702045011493 gap_ci: (-0.03655633963675644, 0.2823644109729534)
+
+SPLIT 20 extra_cost: 12.5 young_gap: 0.03551057947892361
+VERDICT: Making approval equal costs the lender about +12.50 per 100 loans (95% interval +1.00 to +22.52). The interval stays above zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    27              0.444               0.409                        0.259
+all others   173              0.277               0.282                        0.451
+WARNINGS: ['The group has only 27 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1     -1 -3.5000000000000004                1.5
+     2      4                  -1                8.5
+     3    8.5                 1.5                 16
+     5   12.5                   1 22.524999999999977
+    10      4                  -2                 25
+    20     -1                -2.5                9.5
+base_cost_per_100: 45.5 equal_cost_per_100: 57.99999999999999
+delta: 12.5 delta_ci: (1.0, 22.524999999999977) gap: 0.03551057947892361 gap_ci: (-0.14062542473251585, 0.22782512057329982)
+
+SPLIT 21 extra_cost: 4.0 young_gap: 0.12573839653832192
+VERDICT: The measured change is +4.00 per 100 loans, but the 95% interval (-1.50 to +14.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    28              0.500               0.374                        0.286
+all others   172              0.267               0.282                        0.413
+WARNINGS: ['The group has only 28 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta   lo                 hi
+     1    1.5   -1 3.5000000000000004
+     2      5    0                 10
+     3    2.5 -1.5               11.5
+     5      4 -1.5 14.000000000000002
+    10   -1.5   -3                  9
+    20   -1.5   -3                  0
+base_cost_per_100: 60.5 equal_cost_per_100: 64.5
+delta: 4.0 delta_ci: (-1.5, 14.000000000000002) gap: 0.12573839653832192 gap_ci: (-0.04969173550314151, 0.28841604411660876)
+
+SPLIT 22 extra_cost: 5.0 young_gap: 0.05689021468245725
+VERDICT: The measured change is +5.00 per 100 loans, but the 95% interval (-2.00 to +16.50) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    35              0.514               0.457                        0.143
+all others   165              0.255               0.322                        0.376
+WARNINGS: ['The group has only 35 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1    0.5                -2.5                  3
+     2    1.5 -3.0124999999999993 5.5124999999999886
+     3    0.5                  -3 7.5124999999999886
+     5      5                  -2               16.5
+    10    8.5                -2.5                 24
+    20     -2                  -3 28.499999999999996
+base_cost_per_100: 45.5 equal_cost_per_100: 50.5
+delta: 5.0 delta_ci: (-2.0, 16.5) gap: 0.05689021468245725 gap_ci: (-0.08036077350628956, 0.19008190768264943)
+
+SPLIT 23 extra_cost: 10.0 young_gap: -0.04025761417339668
+VERDICT: The measured change is +10.00 per 100 loans, but the 95% interval (-1.50 to +22.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    37              0.405               0.446                        0.189
+all others   163              0.276               0.294                        0.454
+WARNINGS: ['The group has only 37 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta   lo                 hi
+     1    1.5 -1.5                4.5
+     2    2.5 -2.5                6.5
+     3    5.5 -0.5 15.012499999999989
+     5     10 -1.5                 22
+    10      2   -5 22.512499999999989
+    20     -3 -4.5                7.5
+base_cost_per_100: 59.5 equal_cost_per_100: 69.5
+delta: 10.0 delta_ci: (-1.5, 22.0) gap: -0.04025761417339668 gap_ci: (-0.19872954876584348, 0.11894276237623669)
+
+SPLIT 24 extra_cost: 4.0 young_gap: 0.10915323309076885
+VERDICT: The measured change is +4.00 per 100 loans, but the 95% interval (-2.00 to +13.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    27              0.519               0.409                        0.296
+all others   173              0.266               0.272                        0.462
+WARNINGS: ['The group has only 27 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio  delta   lo                 hi
+     1      1 -1.5 3.5000000000000004
+     2    1.5 -1.5 7.0000000000000009
+     3      5   -1               10.5
+     5      4   -2                 13
+    10      3   -3 14.512499999999987
+    20      9 -2.5                 30
+base_cost_per_100: 53.0 equal_cost_per_100: 56.99999999999999
+delta: 4.0 delta_ci: (-2.0, 13.0) gap: 0.10915323309076885 gap_ci: (-0.06263808270384308, 0.2986469731706726)
+
+SPLIT 25 extra_cost: 6.0 young_gap: 0.07662527749358561
+VERDICT: The measured change is +6.00 per 100 loans, but the 95% interval (-2.00 to +17.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    27              0.407               0.331                        0.222
+all others   173              0.283               0.286                        0.457
+WARNINGS: ['The group has only 27 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio              delta                  lo                 hi
+     1               -0.5                -2.5                  1
+     2                  0                  -3                  3
+     3                  4                -1.5 9.0124999999999886
+     5                  6                  -2                 17
+    10 3.5000000000000004                -2.5 23.012499999999989
+    20                7.5 -3.5000000000000004                 38
+base_cost_per_100: 57.49999999999999 equal_cost_per_100: 63.5
+delta: 6.0 delta_ci: (-2.0, 17.0) gap: 0.07662527749358561 gap_ci: (-0.11116616722970421, 0.2810041025330564)
+
+SPLIT 26 extra_cost: -0.5 young_gap: -0.09859936047601414
+VERDICT: The measured change is -0.50 per 100 loans, but the 95% interval (-4.50 to +7.01) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    32              0.281                0.38                        0.188
+all others   168              0.304                0.32                        0.393
+WARNINGS: ['The group has only 32 rows. Intervals are wide: read the result as a hint, not a proof.', 'Fewer than 10 defaults in the group. The estimate is very noisy.']
+SWEEP:
+ ratio  delta                  lo                 hi
+     1    0.5                  -2                  2
+     2    0.5                -2.5                4.5
+     3   -0.5 -3.5000000000000004                5.5
+     5   -0.5                -4.5 7.0124999999999895
+    10   -2.5                  -4                8.5
+    20   -1.5                  -3                  0
+base_cost_per_100: 49.0 equal_cost_per_100: 48.5
+delta: -0.5 delta_ci: (-4.5, 7.0124999999999895) gap: -0.09859936047601414 gap_ci: (-0.23877649190455857, 0.0452810901587573)
+
+SPLIT 27 extra_cost: 5.0 young_gap: 0.10281570136197221
+VERDICT: The measured change is +5.00 per 100 loans, but the 95% interval (-2.50 to +18.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    30              0.433               0.331                        0.267
+all others   170              0.276               0.247                        0.535
+WARNINGS: ['The group has only 30 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio              delta                  lo                 hi
+     1                0.5                -1.5                1.5
+     2                0.5                  -3                  3
+     3                  2                -2.5                8.5
+     5                  5                -2.5                 18
+    10 7.0000000000000009                -4.5 27.012499999999989
+    20                 18 -3.5000000000000004                 39
+base_cost_per_100: 65.5 equal_cost_per_100: 70.5
+delta: 5.0 delta_ci: (-2.5, 18.0) gap: 0.10281570136197221 gap_ci: (-0.07786987532334311, 0.2941338845396404)
+
+SPLIT 28 extra_cost: 4.5 young_gap: 0.013236314830741724
+VERDICT: The measured change is +4.50 per 100 loans, but the 95% interval (-1.00 to +14.00) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    27              0.407               0.394                        0.333
+all others   173              0.283               0.264                        0.457
+WARNINGS: ['The group has only 27 rows. Intervals are wide: read the result as a hint, not a proof.']
+SWEEP:
+ ratio               delta   lo                 hi
+     1                   0 -2.5                2.5
+     2                   3 -1.5                  8
+     3                   3 -1.5                 11
+     5                 4.5   -1 14.000000000000002
+    10 -3.5000000000000004   -5                 13
+    20                   8   -3               29.5
+base_cost_per_100: 53.0 equal_cost_per_100: 57.49999999999999
+delta: 4.5 delta_ci: (-1.0, 14.000000000000002) gap: 0.013236314830741724 gap_ci: (-0.16062354254562203, 0.20336589346698392)
+
+SPLIT 29 extra_cost: 2.5 young_gap: 0.05598737748491939
+VERDICT: The measured change is +2.50 per 100 loans, but the 95% interval (+0.00 to +12.50) includes zero. This data cannot tell it from zero.
+GROUPS:
+     group  rows  real default rate  average model risk  approval rate at base limit
+     young    25              0.360               0.304                        0.400
+all others   175              0.291               0.286                        0.446
+WARNINGS: ['The group has only 25 rows. Intervals are wide: read the result as a hint, not a proof.', 'Fewer than 10 defaults in the group. The estimate is very noisy.']
+SWEEP:
+ ratio  delta  lo   hi
+     1      0  -1    2
+     2      2  -2    5
+     3    2.5  -3    8
+     5    2.5   0 12.5
+    10     -2  -4  8.5
+    20     -1  -2    1
+base_cost_per_100: 50.0 equal_cost_per_100: 52.5
+delta: 2.5 delta_ci: (0.0, 12.5) gap: 0.05598737748491939 gap_ci: (-0.11796308978883083, 0.23540443707450168)
+
+ALL SPLITS:
+ random_state         extra_cost                   gap  young_rows    young_model_risk  young_real_default
+            0                  5  0.097788037082518875          39 0.33810939881491703  0.4358974358974359
+            1                  0  0.080817517945635131          29 0.36745834412333039 0.44827586206896552
+            2                6.5 -0.031746367864701086          28 0.38888922500755824 0.35714285714285715
+            3               12.5   0.11190319140013666          27  0.3695782900813448 0.48148148148148145
+            4                 15   0.10022496371912093          36 0.37199725850310128 0.47222222222222221
+            5               -1.5   0.12975561064843311          36  0.3424666115737891 0.47222222222222221
+            6 3.5000000000000004  0.054759819843933688          27  0.3526475875634737 0.40740740740740738
+            7               -0.5  0.061046511065424358          29  0.3527465923828515 0.41379310344827586
+            8                7.5   0.13346261634552081          33 0.35138586850296405 0.48484848484848486
+            9                  4 -0.024797056308854148          27  0.5062785377903356 0.48148148148148145
+           10                  6  0.028340485190358256          28 0.40023094338107029 0.42857142857142855
+           11                6.5  0.080646462467290903          32  0.3568535375327091              0.4375
+           12               -0.5 -0.075302665846951722          29 0.38564749343315863 0.31034482758620691
+           13                9.5   0.13841124413873873          29 0.34434737655091646 0.48275862068965519
+           14 3.5000000000000004   0.02771088579535308          26 0.35690449882003156 0.38461538461538464
+           15                  3  0.055792284353786858          28 0.37277914421764169 0.42857142857142855
+           16                1.5  0.012167773585379016          26 0.41090914949154406 0.42307692307692307
+           17               -0.5  0.012322560147250972          30 0.35434410651941567 0.36666666666666664
+           18                9.5   0.13506764197312732          33 0.34978084287535754 0.48484848484848486
+           19                 -2   0.12191702045011493          28 0.27094012240702792 0.39285714285714285
+           20               12.5   0.03551057947892361          27 0.40893386496552081 0.44444444444444442
+           21                  4   0.12573839653832192          28 0.37426160346167808                 0.5
+           22                  5  0.056890214682457252          35 0.45739549960325698 0.51428571428571423
+           23                 10 -0.040257614173396683          37 0.44566301957880211 0.40540540540540543
+           24                  4   0.10915323309076885          27 0.40936528542774964 0.51851851851851849
+           25                  6  0.076625277493585608          27 0.33078212991382178 0.40740740740740738
+           26               -0.5 -0.098599360476014142          32 0.37984936047601414             0.28125
+           27                  5   0.10281570136197221          30 0.33051763197136114 0.43333333333333335
+           28                4.5  0.013236314830741724          27 0.39417109257666566 0.40740740740740738
+           29                2.5  0.055987377484919387          25  0.3040126225150806 0.35999999999999999
+SUMMARY (unweighted arithmetic means across splits; costs money means point estimate delta > 0)
+splits_costing_money: 23 of 30
+average_extra_cost_per_100: 4.716666666666667
+average_young_model_risk: 0.37264156800208303
+average_young_real_default_rate: 0.42888785655021283
+average_young_gap: 0.05624628854812987
+Limit: bootstrap intervals resample test rows with fixed predictions; they do not include model refitting uncertainty. Splits reuse the same dataset.
+Package inspection: test_sweep_has_all_ratios contains an always-true assertion (or True); it cannot validate interval coverage. No logic was changed.
+Package inspection: equal approval uses round(other_rate * group_size), so achieved approval rates can differ due to integer rounding. No logic was changed.
