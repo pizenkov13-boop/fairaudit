@@ -46,7 +46,7 @@ For the reference split (random state 42), extra cost was **-0.5 per 100 loans**
 
 See [the full output](examples/results.txt), [test predictions](examples/german_audit.csv), [HTML report](examples/german_audit.html) and [all split metrics](examples/split_results.csv). Intervals use 1000 bootstrap samples with the package default seed 0. Costs are measured in the rejected-good-loan cost unit, not a currency amount.
 
-## Results across three datasets (5-fold cross-validation)
+## Results across two datasets (5-fold cross-validation)
 
 v0.3 runs German and Taiwan only. GMSC is not run in v0.3: dataset not downloaded.
 All numerical entries below are copied verbatim from [crossval_summary.csv](results/crossval_summary.csv).
@@ -74,8 +74,8 @@ An interval crossing zero means the data cannot tell; it does not prove zero cos
 | taiwan | -0.4 | -0.6808333333333333 | -0.06991666666666664 | supports savings |
 | gmsc |  |  |  | not run in v0.3 |
 
-- German: the seed-0 interval supports a cost of equal approval; the interval is fully above zero in only some of the repeated fold assignments.
-- Taiwan: the seed-0 interval supports savings rather than an added cost at this ratio; some repeated-fold intervals include zero.
+- German: the seed-0 interval supports a cost of equal approval; 18 of 30 repeats have an interval fully above zero.
+- Taiwan: the seed-0 interval supports savings rather than an added cost at this ratio; 23 of 30 repeats have an interval fully below zero.
 - GMSC: not run in v0.3 because the dataset was not downloaded; no conclusion or numerical result is reported.
 
 Any earlier GMSC result from the hackathon notebook is an earlier hackathon result, **not reproduced in v0.3**. No GMSC notebook numbers are included in these cross-validation tables.
