@@ -1,0 +1,4 @@
+dataset,status,reason,rows,young_rows,seeds,positive_cost_seeds,ci_above_zero_seeds,mean_extra_cost,mean_model_risk,mean_real_default,seed0_extra_cost,seed0_lo,seed0_hi,interpretation
+german,run,,1000,149,30,30,18,4.0633333333333335,0.3734500248724414,0.40939597315436244,3.4000000000000004,0.08500000000000033,7.012500000000004,supports a cost
+taiwan,run,,30000,2685,30,0,0,-0.40922222222222226,0.2650322650188825,0.2718808193668529,-0.4,-0.6808333333333333,-0.06991666666666664,supports savings
+gmsc,not run in v0.3,dataset not downloaded,,,,,,,,,,,,not run in v0.3
