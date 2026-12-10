@@ -1,0 +1,17 @@
+German age rule verification
+Saved original demo: release/backups/app-before-v02.py:38: young = (X_test['Attribute13'] < 25).values
+Saved pre-v2 package demo: work/app-before-v2.py consumes an existing group column from CSV; it does not define an age cutoff.
+Git history: examples/make_german_example.py at cf0c5d4e7bdd0d273c124b31b942c0ff9705180a: (age_te < 25).
+Git history: app.py at af9fd6c71285094841762ca3a4a43f4f981db266 consumes the precomputed CSV group; no age cutoff in that app.
+Confirmed rule: young = age under 25 (age < 25); age 25 belongs to 25plus.
+Full German: rows=1000, age_under_25=149, age_equal_25=41, age_25_or_younger=190
+Reference split 42 test: rows=200, age_under_25=39, age_equal_25=5, age_25_or_younger=44
+No cross-validation rerun: the previous v0.3 run already used the confirmed age < 25 rule. Taiwan unchanged.
+Comparison: earlier German 80/20 test splits vs current German 5-fold full-population OOF; these are different evaluation designs.
+earlier_positive_cost_splits=23
+earlier_mean_extra_cost=4.716666666666667
+earlier_mean_young_model_risk=0.37264156800208303
+earlier_mean_young_real_default=0.4288878565502128
+Current German summary (unchanged):
+dataset,status,reason,rows,young_rows,seeds,positive_cost_seeds,ci_above_zero_seeds,mean_extra_cost,mean_model_risk,mean_real_default,seed0_extra_cost,seed0_lo,seed0_hi,interpretation
+german,run,,1000,149,30,30,18,4.0633333333333335,0.3734500248724414,0.40939597315436244,3.4000000000000004,0.08500000000000033,7.012500000000004,supports a cost
