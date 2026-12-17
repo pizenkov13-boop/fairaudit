@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4 - 2026-12-17: equal-opportunity definition
+
+- Add nearest attainable good-borrower approval matching, with lower-threshold tie breaking and equal-score blocks.
+- Preserve all existing equal-approval metrics, defaults, warnings and verdicts.
+- Add EO costs, bootstrap intervals and sweeps, target/achieved rates and small-good-group warnings.
+- Compare both definitions in the report and app; repeat German/Taiwan experiments with the same 30 seeds. GMSC remains unavailable.
+- Add tests for differing policies, tiny and missing good populations, ties and new result fields.
+
+
 ## v0.3 - 2026-12-10: cross-validated results on German and Taiwan
 
 - Add reproducible 5-fold stratified out-of-fold predictions for all German and Taiwan rows, repeated with seeds 0 through 29.
