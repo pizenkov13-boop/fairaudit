@@ -111,6 +111,11 @@ def run_seed(dataset: Dataset, seed: int):
                    hi=result.delta_ci[1], gap=result.gap,
                    model_risk=float(risk[young].mean()),
                    real_default=float(dataset.target.to_numpy()[young].mean()))
+    metrics.update(opportunity_extra_cost=result.opportunity_delta,
+                   opportunity_lo=result.opportunity_delta_ci[0],
+                   opportunity_hi=result.opportunity_delta_ci[1],
+                   opportunity_target=result.opportunity_target,
+                   opportunity_achieved=result.opportunity_achieved)
     return metrics, result
 
 
@@ -127,4 +132,7 @@ def summarize(dataset: Dataset, metrics: list[dict], seed_zero) -> dict:
                 mean_model_risk=float(table.model_risk.mean()),
                 mean_real_default=float(table.real_default.mean()),
                 seed0_extra_cost=seed_zero.delta, seed0_lo=lo, seed0_hi=hi,
-                interpretation=interpretation)
+                interpretation=interpretation,
+                opportunity_positive_cost_seeds=int((table.opportunity_extra_cost > 0).sum()),
+                opportunity_ci_above_zero_seeds=int((table.opportunity_lo > 0).sum()),
+                opportunity_mean_extra_cost=float(table.opportunity_extra_cost.mean()))

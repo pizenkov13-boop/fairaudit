@@ -7,6 +7,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from fairaudit import audit, build_html
+from fairaudit.report import opportunity_text
+import html
 
 EXAMPLE = "examples/german_audit.csv"
 GROUP_NAMES = ("group", "age_group", "segment", "sensitive")
@@ -53,11 +55,17 @@ def card_html(res):
         gap_txt = f"<p>The model <b>underestimates</b> this group's risk: it expects {res.table.iloc[0,3]:.0%}, reality was {res.table.iloc[0,2]:.0%}.</p>"
     elif res.gap_ci[1] < 0:
         gap_txt = f"<p>The model <b>overestimates</b> this group's risk: it expects {res.table.iloc[0,3]:.0%}, reality was {res.table.iloc[0,2]:.0%}.</p>"
+    opportunity = f"<p>{html.escape(opportunity_text(res))}</p>"
+    if res.opportunity_target is not None:
+        opportunity += (f"<p>Good-borrower approval: target {res.opportunity_target:.3f}, "
+                        f"achieved {res.opportunity_achieved:.3f} "
+                        f"({res.opportunity_good_approved} of {res.opportunity_good_total}).</p>")
+    opportunity += "".join(f"<p style='color:#7a5c10 !important'>{html.escape(w)}</p>" for w in res.opportunity_warnings)
     warn = "".join(f"<p style='color:#7a5c10 !important'>&#9888; {w}</p>" for w in res.warnings)
     return (f"<style>.pof p{{color:#1F3A4D !important;margin:6px 0}}.pof b{{color:#1F3A4D !important}}</style>"
             f"<div class='pof' style='border-left:8px solid {color};padding:14px 18px;background:#F6F3EC;color:#1F3A4D;border-radius:8px'>"
             f"<div style='font-size:22px;font-weight:700;color:{color}'>{head}</div>"
-            f"<p style='font-size:16px;margin:6px 0'>{sub}</p>{gap_txt}{warn}"
+            f"<p style='font-size:16px;margin:6px 0'>{sub}</p>{opportunity}{gap_txt}{warn}"
             f"<p style='font-size:12px;opacity:.7'>Group: {res.group_label} &middot; {res.n_rows} loans &middot; "
             f"a bad loan assumed {res.ratio:g}x worse than a lost good loan. Prototype, not legal advice.</p></div>")
 

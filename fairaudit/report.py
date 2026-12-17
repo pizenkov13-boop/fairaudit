@@ -40,6 +40,43 @@ def _risk_chart(res):
     return _png(fig)
 
 
+def opportunity_text(res):
+    if res.opportunity_delta is None:
+        return "Equal opportunity: unavailable (no good borrowers in one population)."
+    interval = res.opportunity_delta_ci
+    if interval is None:
+        return f"Equal opportunity: {res.opportunity_delta:+.2f} extra cost per 100 loans; interval unavailable."
+    lo, hi = interval
+    conclusion = "supports a cost" if lo > 0 else "supports savings" if hi < 0 else "cannot tell it from zero"
+    return (f"Equal opportunity: {res.opportunity_delta:+.2f} extra cost per 100 loans "
+            f"(95% interval {lo:+.2f} to {hi:+.2f}); {conclusion}.")
+
+
+def fairness_comparison(res):
+    e = html.escape
+    eo = opportunity_text(res)
+    detail = ""
+    if res.opportunity_target is not None:
+        detail = (f"<p>Good-borrower approval: target {res.opportunity_target:.3f}, "
+                  f"achieved {res.opportunity_achieved:.3f} "
+                  f"({res.opportunity_good_approved} of {res.opportunity_good_total}).</p>")
+    warnings = "".join(f"<p>{e(w)}</p>" for w in res.opportunity_warnings)
+    cost = "unavailable" if res.opportunity_cost_per_100 is None else f"{res.opportunity_cost_per_100:.2f}"
+    ci = "unavailable" if res.opportunity_delta_ci is None else f"[{res.opportunity_delta_ci[0]:+.2f}, {res.opportunity_delta_ci[1]:+.2f}]"
+    delta = "unavailable" if res.opportunity_delta is None else f"{res.opportunity_delta:+.2f}"
+    return ("<h2>Two definitions of fairness</h2>"
+            "<p>These are two different definitions of fairness; their costs can differ. "
+            "Intervals below are for extra cost relative to the base rule, per 100 loans.</p>"
+            "<table><tr><th>Definition</th><th>Total cost / 100</th><th>Extra cost / 100</th><th>95% interval for extra cost</th></tr>"
+            f"<tr><td>Equal approval</td><td>{res.equal_cost_per_100:.2f}</td><td>{res.delta:+.2f}</td><td>[{res.delta_ci[0]:+.2f}, {res.delta_ci[1]:+.2f}]</td></tr>"
+            f"<tr><td>Equal opportunity</td><td>{cost}</td><td>{delta}</td><td>{ci}</td></tr></table>"
+            "<p>Equal approval matches the overall approval rate, rounded to a whole number of borrowers.</p>"
+            "<p>Equal opportunity matches approval among good borrowers using the nearest attainable rate; "
+            "equal scores stay together and equal-distance ties use the lower threshold. "
+            "This retrospective calculation uses observed outcomes and is not a deployable outcome-aware decision rule.</p>"
+            f"<p>{e(eo)}</p>{detail}{warnings}")
+
+
 def build_html(res, title="The Price of Fairness: loan model audit", ratio_note=True):
     e = html.escape
     tbl = res.table.to_html(index=False, border=0)
@@ -53,6 +90,7 @@ h1,h2{{color:#2F5D62}}table{{border-collapse:collapse;width:100%}}td,th{{padding
 <p><small>Group audited: <b>{e(res.group_label)}</b> &middot; {res.n_rows} loans &middot; cost ratio {res.ratio:g} to 1 (reject if risk &gt; {res.base_threshold:.2f})</small></p>
 <div class="box"><h2>Result</h2><p>{e(res.verdict)}</p>
 <p>Cost per 100 loans: base rule <b>{res.base_cost_per_100:.1f}</b>, equal approval <b>{res.equal_cost_per_100:.1f}</b>.</p></div>
+{fairness_comparison(res)}
 <h2>Groups</h2>{tbl}
 <img src="data:image/png;base64,{s2}" alt="model risk vs real default rate">
 <h2>Does the answer depend on the cost ratio?</h2>

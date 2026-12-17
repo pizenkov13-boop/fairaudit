@@ -46,9 +46,18 @@ For the reference split (random state 42), extra cost was **-0.5 per 100 loans**
 
 See [the full output](examples/results.txt), [test predictions](examples/german_audit.csv), [HTML report](examples/german_audit.html) and [all split metrics](examples/split_results.csv). Intervals use 1000 bootstrap samples with the package default seed 0. Costs are measured in the rejected-good-loan cost unit, not a currency amount.
 
+## Two definitions of fairness
+
+**Equal approval (EA)** matches the overall approval rate of the other borrowers, using the existing whole-borrower rounding rule.
+**Equal opportunity for good borrowers (EO)** matches the approval rate among borrowers who did not default. It uses the **nearest attainable rate** with a single `risk <= limit` threshold. Equal scores stay together; equally close choices use the lower threshold.
+
+These are different definitions of fairness, and their costs can differ. The report shows the target and achieved good-borrower approval rates and the approved/total good counts. With fewer than 30 good borrowers in the group it warns: "few good borrowers in this group, the equal-opportunity result is rough". If either population has no good borrowers, EO is unavailable; bootstrap samples with this problem are excluded only from the EO interval and reported separately.
+
+Both costs use the same units per 100 loans. Positive extra cost means more cost than the base rule; negative means savings. The new comparison is retrospective: it uses observed defaults to estimate the policy and is not a deployable rule with access to future outcomes.
+
 ## Results across two datasets (5-fold cross-validation)
 
-v0.3 runs German and Taiwan only. GMSC is not run in v0.3: dataset not downloaded.
+v0.4 runs German and Taiwan only. GMSC was not run in v0.3 and is not run in v0.4: dataset not downloaded.
 All numerical entries below are copied verbatim from [crossval_summary.csv](results/crossval_summary.csv).
 Costs are in the rejected-good-loan cost unit per 100 loans, not a currency amount.
 
@@ -56,14 +65,16 @@ Costs are in the rejected-good-loan cost unit per 100 loans, not a currency amou
 For German, the original saved demo and the historical example-generation script use this same strict rule.
 There are 149 German rows under 25 and 41 exactly age 25; 190 would be the different rule `age <= 25`.
 The earlier reference test split has 39 rows under 25 (44 would be age 25 or younger).
-The v0.3 results below already use the matching rule and have not been recalculated.
+The v0.4 experiments use this same rule; all earlier equal-approval per-seed metrics were verified unchanged.
 See [the age-rule verification and earlier/current comparison](results/age_rule_check.txt).
 
-| Dataset | Status | Reason | Rows | Young rows | Seeds | Positive cost seeds | 95% interval fully above zero | Mean extra cost / 100 loans | Mean young model risk | Mean young real default rate |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| german | run |  | 1000 | 149 | 30 | 30 | 18 | 4.0633333333333335 | 0.3734500248724414 | 0.40939597315436244 |
-| taiwan | run |  | 30000 | 2685 | 30 | 0 | 0 | -0.40922222222222226 | 0.2650322650188825 | 0.2718808193668529 |
-| gmsc | not run in v0.3 | dataset not downloaded |  |  |  |  |  |  |  |  |
+| Dataset | Young rows | Seeds | EA cost > 0 | EA CI > 0 | EA mean extra cost / 100 | EO cost > 0 | EO CI > 0 | EO mean extra cost / 100 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| german | 149 | 30 | 30 | 18 | 4.0633333333333335 | 30 | 0 | 2.67 |
+| taiwan | 2685 | 30 | 0 | 0 | -0.40922222222222226 | 0 | 0 | -0.3857777777777777 |
+| gmsc |  |  |  |  |  |  |  |  |
+
+EA and EO columns above refer to equal approval and equal opportunity respectively. GMSC numeric cells are intentionally empty. Young means **age under 25** for both datasets.
 
 Interpretations below refer to the pooled seed-0 out-of-fold predictions at cost ratio 5.
 An interval crossing zero means the data cannot tell; it does not prove zero cost.
@@ -72,15 +83,15 @@ An interval crossing zero means the data cannot tell; it does not prove zero cos
 | --- | --- | --- | --- | --- |
 | german | 3.4000000000000004 | 0.08500000000000033 | 7.012500000000004 | supports a cost |
 | taiwan | -0.4 | -0.6808333333333333 | -0.06991666666666664 | supports savings |
-| gmsc |  |  |  | not run in v0.3 |
+| gmsc |  |  |  | not run in v0.4 |
 
 - German: the seed-0 interval supports a cost of equal approval; 18 of 30 repeats have an interval fully above zero.
 - Taiwan: the seed-0 interval supports savings rather than an added cost at this ratio; 23 of 30 repeats have an interval fully below zero.
-- GMSC: not run in v0.3 because the dataset was not downloaded; no conclusion or numerical result is reported.
+- GMSC: not run in v0.4 because the dataset was not downloaded; no conclusion or numerical result is reported.
 
 Any earlier GMSC result from the hackathon notebook is an earlier hackathon result, **not reproduced in v0.3**. No GMSC notebook numbers are included in these cross-validation tables.
 
-### Reproduce v0.3
+### Reproduce v0.4
 
 Put the original UCI `german.data` and `default of credit card clients.xls` in `data/` (ignored by Git). Taiwan uses its second row as the column header. No raw datasets are committed.
 
@@ -93,7 +104,7 @@ Each repeat uses `StratifiedKFold(n_splits=5, shuffle=True, random_state=seed)` 
 
 Median/mode imputation is fitted inside each training fold, followed by `OneHotEncoder(handle_unknown="ignore")`, `StandardScaler`, and `LogisticRegression(max_iter=1000)`. German uses the original numeric/categorical attribute definitions. Taiwan excludes `ID`; `SEX`, `EDUCATION`, and `MARRIAGE` are categorical, repayment status codes are ordinal numeric, and the remaining non-age attributes are numeric. Original category codes are retained.
 
-The unchanged audit uses `ratio=5`, `n_boot=200`, and bootstrap seed 0 for each repeat. A sweep over ratios 1, 2, 3, 5, 10, and 20 is printed once per dataset for the pooled seed-0 predictions. HTML reports also use those seed-0 predictions. Dataset sizes are unchanged; no subsampling is used for German or Taiwan. GMSC is skipped, so its proposed subsampling experiment was not run.
+Both definitions use the same bootstrap row samples with `ratio=5`, `n_boot=200`, and bootstrap seed 0 for each repeat. A sweep over ratios 1, 2, 3, 5, 10, and 20 is printed once per dataset for the pooled seed-0 predictions. HTML reports also use those seed-0 predictions. Dataset sizes are unchanged; no subsampling is used for German or Taiwan. GMSC is skipped, so its proposed subsampling experiment was not run.
 
 These repeats reuse the same observations and are not independent replications. Bootstrap intervals condition on fixed out-of-fold predictions; they do not capture model refitting uncertainty. The reported counts measure sensitivity to fold assignments, not independent confirmations of an effect. Averaging the real default rate across seeds leaves the same full-dataset young-group rate.
 

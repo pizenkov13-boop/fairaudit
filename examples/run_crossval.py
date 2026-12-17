@@ -15,6 +15,7 @@ import sklearn
 import xlrd
 from threadpoolctl import threadpool_limits
 from fairaudit import build_html
+from fairaudit.report import opportunity_text
 from fairaudit.experiments import load_dataset, run_seed, summarize
 
 
@@ -33,7 +34,7 @@ class Tee:
 
 
 def main():
-    print("The Price of Fairness v0.3: German and Taiwan cross-validation", flush=True)
+    print("The Price of Fairness v0.4: German and Taiwan cross-validation", flush=True)
     print(f"Python={platform.python_version()} numpy={np.__version__} pandas={pd.__version__} "
           f"scikit-learn={sklearn.__version__} matplotlib={matplotlib.__version__} xlrd={xlrd.__version__}")
     print("5-fold stratified OOF predictions on ALL rows; shuffled fold seeds 0..29.")
@@ -60,11 +61,16 @@ def main():
             metrics, result = run_seed(data, seed)
             records.append(metrics)
             print(f"{name} " + " ".join(f"{k}={v!r}" for k, v in metrics.items()), flush=True)
-            for warning in result.warnings:
+            for warning in result.warnings + result.opportunity_warnings:
                 print(f"WARNING: {warning}")
             if seed == 0:
                 seed_zero = result
                 print(f"SEED 0 VERDICT: {result.verdict}")
+                print(opportunity_text(result))
+                print(f"Opportunity target={result.opportunity_target!r} achieved={result.opportunity_achieved!r} good_approved={result.opportunity_good_approved} good_total={result.opportunity_good_total}")
+                print("SEED 0 OPPORTUNITY SWEEP: ratio delta lo hi")
+                for row in result.opportunity_sweep:
+                    print(row.ratio, repr(row.delta), repr(row.lo), repr(row.hi))
                 print("SEED 0 GROUPS")
                 print(result.table.to_string(index=False))
                 print("SEED 0 SWEEP: ratio delta lo hi")
@@ -80,10 +86,10 @@ def main():
                           encoding="utf-8")
         print(f"Saved examples/{output.name}")
     skipped = {k: None for k in summaries[0]}
-    skipped.update(dataset="gmsc", status="not run in v0.3", reason="dataset not downloaded",
-                   interpretation="not run in v0.3")
+    skipped.update(dataset="gmsc", status="not run in v0.4", reason="dataset not downloaded",
+                   interpretation="not run in v0.4")
     summaries.append(skipped)
-    print("\nGMSC: not run in v0.3; reason: dataset not downloaded. No GMSC numbers or report generated.")
+    print("\nGMSC: not run in v0.4; reason: dataset not downloaded. No GMSC numbers or report generated.")
     # Object dtype preserves integer counts and leaves every skipped numeric cell empty.
     summary = pd.DataFrame(summaries, dtype=object)
     summary.to_csv(ROOT / "results" / "crossval_summary.csv", index=False)

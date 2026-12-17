@@ -39,6 +39,41 @@ def delta_per_100(risk, y, in_group, ratio):
     return (_cost(equal, y, ratio) - _cost(base, y, ratio)) / n * 100
 
 
+def opportunity_decisions(risk, y, in_group, ratio):
+    """Nearest attainable good-borrower approval rate; ties use lower limit.
+
+    Equal scores are never split. The empty prefix has limit -infinity.
+    Integer cross-products compare distances exactly, avoiding float tie errors.
+    Returns None when either population has no good borrowers.
+    """
+    risk, y, in_group = np.asarray(risk), np.asarray(y), np.asarray(in_group, dtype=bool)
+    base = risk <= 1 / (1 + ratio)
+    good = y == 0
+    ng, no = int((good & in_group).sum()), int((good & ~in_group).sum())
+    if not ng or not no:
+        return None
+    approved_other = int((base & good & ~in_group).sum())
+    idx = np.flatnonzero(in_group)
+    order = idx[np.argsort(risk[idx], kind="stable")]
+    ends = np.r_[np.flatnonzero(np.diff(risk[order]) != 0), len(order)-1]
+    counts = np.r_[0, np.cumsum(good[order])[ends]]
+    limits = np.r_[-np.inf, risk[order][ends]]
+    distances = np.abs(counts * no - approved_other * ng)
+    chosen = int(np.argmin(distances))
+    limit = float(limits[chosen])
+    equal = base.copy()
+    equal[in_group] = risk[in_group] <= limit
+    return base, equal, limit, approved_other / no, int(counts[chosen]) / ng, int(counts[chosen]), ng
+
+
+def opportunity_delta_per_100(risk, y, in_group, ratio):
+    policy = opportunity_decisions(risk, y, in_group, ratio)
+    if policy is None:
+        return None
+    base, equal = policy[:2]
+    return float((_cost(equal, y, ratio) - _cost(base, y, ratio)) / len(y) * 100)
+
+
 def gap(risk, y, in_group):
     """Real default rate minus mean model risk in the group (positive = model too optimistic)."""
     return float(y[in_group].mean() - risk[in_group].mean())
@@ -70,6 +105,17 @@ class AuditResult:
     sweep: list = field(default_factory=list)
     warnings: list = field(default_factory=list)
     verdict: str = ""
+    opportunity_delta: float | None = None
+    opportunity_delta_ci: tuple | None = None
+    opportunity_cost_per_100: float | None = None
+    opportunity_target: float | None = None
+    opportunity_achieved: float | None = None
+    opportunity_good_approved: int | None = None
+    opportunity_good_total: int | None = None
+    opportunity_limit: float | None = None
+    opportunity_sweep: list = field(default_factory=list)
+    opportunity_warnings: list = field(default_factory=list)
+    opportunity_bootstrap_samples: int = 0
 
 
 def audit(df, group_col, group_value, y_col="default", risk_col="risk",
@@ -99,6 +145,7 @@ def audit(df, group_col, group_value, y_col="default", risk_col="risk",
     n = len(y)
     boots = {r: [] for r in set(ratios) | {ratio}}
     gaps = []
+    opportunity_boots = {r: [] for r in boots}
     for _ in range(n_boot):
         i = rng.integers(0, n, n)
         yb, rb, gb = y[i], risk[i], in_group[i]
@@ -106,6 +153,9 @@ def audit(df, group_col, group_value, y_col="default", risk_col="risk",
             continue
         for r in boots:
             boots[r].append(delta_per_100(rb, yb, gb, r))
+            value = opportunity_delta_per_100(rb, yb, gb, r)
+            if value is not None:
+                opportunity_boots[r].append(value)
         gaps.append(gap(rb, yb, gb))
 
     def ci(a):
@@ -145,6 +195,31 @@ def audit(df, group_col, group_value, y_col="default", risk_col="risk",
     elif g_ci[1] < 0:
         v += f" The model overestimates this group's risk (real minus model: {g:+.3f})."
 
-    return AuditResult(len(y), n_g, n_o, str(group_value), ratio, 1/(1+ratio),
+    result = AuditResult(len(y), n_g, n_o, str(group_value), ratio, 1/(1+ratio),
                        _cost(base, y, ratio)/n*100, _cost(equal, y, ratio)/n*100,
                        point, d_ci, g, g_ci, table, sweep, warnings, v)
+
+    policy = opportunity_decisions(risk, y, in_group, ratio)
+    result.opportunity_good_total = int(((y == 0) & in_group).sum())
+    if result.opportunity_good_total < 30:
+        result.opportunity_warnings.append("few good borrowers in this group, the equal-opportunity result is rough")
+    if policy is None:
+        result.opportunity_warnings.append("Equal opportunity is unavailable: either group has no good borrowers.")
+        return result
+    _, opportunity, limit, target, achieved, approved, total = policy
+    result.opportunity_limit = limit
+    result.opportunity_target = target
+    result.opportunity_achieved = achieved
+    result.opportunity_good_approved = approved
+    result.opportunity_cost_per_100 = float(_cost(opportunity, y, ratio)/n*100)
+    result.opportunity_delta = opportunity_delta_per_100(risk, y, in_group, ratio)
+    result.opportunity_bootstrap_samples = len(opportunity_boots[ratio])
+    if opportunity_boots[ratio]:
+        result.opportunity_delta_ci = ci(opportunity_boots[ratio])
+    if len(opportunity_boots[ratio]) < len(boots[ratio]):
+        result.opportunity_warnings.append("Some equal-opportunity bootstrap samples had no good borrowers in one population and were excluded from its interval.")
+    for r in sorted(opportunity_boots):
+        if opportunity_boots[r]:
+            lo, hi = ci(opportunity_boots[r])
+            result.opportunity_sweep.append(SweepRow(r, opportunity_delta_per_100(risk, y, in_group, r), lo, hi))
+    return result
