@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5 - 2026-12-21: PyPI package and CI
+
+- Publish on PyPI as `price-of-fairness` (the name `fairaudit` is taken by another project). The Python module and the command are still `fairaudit`.
+- Add GitHub Actions tests (pytest on Python 3.10, 3.11, 3.12).
+- No changes to calculations, results or tests.
+
 ## v0.4 - 2026-12-17: equal-opportunity definition
 
 - Add nearest attainable good-borrower approval matching, with lower-threshold tie breaking and equal-score blocks.

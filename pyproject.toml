@@ -3,9 +3,16 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fairaudit"
-version = "0.4.0"
+name = "price-of-fairness"
+version = "0.5.0"
 description = "The Price of Fairness: audit a loan model and measure what fair lending costs"
+keywords = ["fairness", "lending", "credit scoring", "bias audit", "machine learning"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering",
+]
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -15,8 +22,14 @@ dependencies = ["numpy", "pandas", "matplotlib"]
 app = ["gradio", "scikit-learn", "ucimlrepo"]
 experiments = ["scikit-learn", "xlrd"]
 
+[project.urls]
+Homepage = "https://github.com/pizenkov13-boop/fairaudit"
+Source = "https://github.com/pizenkov13-boop/fairaudit"
+Demo = "https://huggingface.co/spaces/hyrezyxx/loan-fairness-demo"
+
 [project.scripts]
 fairaudit = "fairaudit.cli:main"
+price-of-fairness = "fairaudit.cli:main"
 
 [tool.setuptools]
 packages = ["fairaudit"]

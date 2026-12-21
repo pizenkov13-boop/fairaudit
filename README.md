@@ -1,5 +1,7 @@
 # The Price of Fairness: Auditing a Loan Model
 
+![tests](https://github.com/pizenkov13-boop/fairaudit/actions/workflows/tests.yml/badge.svg)
+
 Python package and command: fairaudit
 
 A small open-source tool that audits a loan model. You give it a table of past loans with the model's risk
@@ -23,8 +25,10 @@ Instead of arguing, fairaudit measures: *if we force equal approval, what happen
 - It repeats this for r = 1, 2, 3, 5, 10, 20, so the answer does not hide behind one assumed ratio.
 
 ## Use it
+The PyPI package is called `price-of-fairness`. The Python module and the command are called `fairaudit` (`import fairaudit`). To install the newest code from GitHub instead: `pip install git+https://github.com/pizenkov13-boop/fairaudit`.
+
 ```bash
-pip install git+https://github.com/pizenkov13-boop/fairaudit
+pip install price-of-fairness
 fairaudit loans.csv --group-col group --group-value young --ratio 5 --out report.html
 ```
 ```python
